@@ -1,0 +1,51 @@
+:root {
+  /* Core Foundations */
+  --bg-void: #060609;
+  --bg-obsidian: #0b0c10;
+  --bg-charcoal: #13141b;
+  --bg-ivory: #f4efe6;
+  --bg-ivory-soft: #ebe3d5;
+
+  /* Text Tokens */
+  --text-ivory: #f5efe4;
+  --text-muted: #a6a095;
+  --text-dim: #736d63;
+  --text-dark: #151412;
+  --text-dark-muted: #524d45;
+
+  /* Elemental Signatures */
+  --prithvi: #c88a4b;
+  --prithvi-deep: #5e3918;
+  --jal: #2ec4b6;
+  --jal-deep: #0b4a52;
+  --agni: #ff7a2f;
+  --agni-deep: #8f2a0c;
+  --vayu: #a5c4d4;
+  --vayu-deep: #375163;
+  --akash: #9d7bff;
+  --akash-deep: #3b2278;
+
+  /* Active Elemental Accent (updated dynamically on scroll / selection) */
+  --accent: #c88a4b;
+  --accent-glow: rgba(200, 138, 75, 0.28);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Borders & Glass */
+  --border-subtle: rgba(245, 239, 228, 0.11);
+  --border-strong: rgba(245, 239, 228, 0.24);
+  --glass-dark: rgba(11, 12, 16, 0.72);
+
+  /* Layout */
+  --nav-height: 74px;
+  --container-max: 1260px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+
+  /* Timing */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}

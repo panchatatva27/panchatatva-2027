@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panchatatva 2027 — The Five Elements of Venture Building | EDC HITAM</title>
+  <meta name="description" content="Panchatatva 2027 is EDC HITAM's flagship open-innovation hackathon structured around the five elements: Prithvi, Jal, Agni, Vayu, and Akash" />
+  <link rel="icon" type="image/png" href="assets/panchatatva-emblem.png" />
+
+  <!-- Editorial & Modern Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="src/styles/tokens.css?v=2027-6" />
+  <link rel="stylesheet" href="src/styles/base.css?v=2027-6" />
+  <link rel="stylesheet" href="src/styles/elements.css?v=2027-6" />
+  <link rel="stylesheet" href="src/styles/pages.css?v=2027-6" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ======================================================================
+       THE OPENING EXPERIENCE (Cinematic Camera Journey Through Emblem)
+       ====================================================================== -->
+  <div id="intro-overlay" class="intro-overlay" role="presentation" aria-label="Panchatatva 2027 Opening Experience">
+    <canvas id="intro-gl-canvas" class="intro-canvas" aria-hidden="true"></canvas>
+    <canvas id="intro-fx-canvas" class="intro-canvas intro-canvas-fx" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING NAVIGATION BAR
+       ====================================================================== -->
+  <header class="site-nav" id="site-nav">
+    <a href="#home" class="nav-brand" data-route="home" aria-label="Panchatatva 2027 Home">
+      <img src="assets/panchatatva-emblem.png" alt="Panchatatva 2027 • EDC HITAM Logo" width="42" height="42" class="brand-emblem-img" />
+      <span class="nav-brand-text">
+        <span class="nav-brand-title">PANCHATATVA</span>
+        <span class="nav-brand-sub">2027 • EDC HITAM</span>
+      </span>
+    </a>
+
+    <ul class="nav-links" aria-label="Primary navigation">
+      <li><a href="#about" data-route="about">About</a></li>
+      <li><a href="#elements" data-route="elements">The Five Elements</a></li>
+      <li><a href="#domains" data-route="domains">Domains</a></li>
+      <li><a href="#challenge" data-route="challenge">Challenge</a></li>
+      <li><a href="#experience" data-route="experience">Experience</a></li>
+      <li><a href="#sponsors" data-route="sponsors">Sponsors</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="#register" class="btn btn-primary nav-cta" data-route="register">Register Your Team ↗</a>
+
+      <button id="menu-open-btn" class="menu-toggle" type="button" aria-label="Toggle full navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       FULL-SCREEN NAVIGATION PANEL
+       ====================================================================== -->
+  <nav id="fullscreen-menu" class="fullscreen-menu" aria-label="Full Site Map" aria-hidden="true">
+
+    <div class="fs-menu-grid">
+      <ul class="fs-menu-links">
+        <li><a href="#home" data-route="home">Home</a></li>
+        <li><a href="#about" data-route="about">About</a></li>
+        <li><a href="#elements" data-route="elements">The Five Elements</a></li>
+        <li><a href="#domains" data-route="domains">Innovation Domains</a></li>
+        <li><a href="#challenge" data-route="challenge">The Challenge</a></li>
+        <li><a href="#eligibility" data-route="eligibility">Eligibility &amp; Rules</a></li>
+        <li><a href="#experience" data-route="experience">Event Experience</a></li>
+        <li><a href="#sponsors" data-route="sponsors">Sponsors</a></li>
+        <li><a href="#register" data-route="register">Register Team</a></li>
+        <li><a href="#faq" data-route="faq">FAQs</a></li>
+        <li><a href="#contact" data-route="contact">Contact &amp; Team</a></li>
+      </ul>
+
+      <div class="fs-menu-elements">
+        <span class="eyebrow">COMPETITION ELEMENT SEQUENCE</span>
+        <a href="#elements/prithvi" class="fs-el-link" data-el-jump="prithvi"><span>Prithvi · Earth</span><span style="color:var(--prithvi)">□</span></a>
+        <a href="#elements/jal" class="fs-el-link" data-el-jump="jal"><span>Jal · Water</span><span style="color:var(--jal)">☾</span></a>
+        <a href="#elements/agni" class="fs-el-link" data-el-jump="agni"><span>Agni · Fire</span><span style="color:var(--agni)">△</span></a>
+        <a href="#elements/vayu" class="fs-el-link" data-el-jump="vayu"><span>Vayu · Air</span><span style="color:var(--vayu)">○</span></a>
+        <a href="#elements/akash" class="fs-el-link" data-el-jump="akash"><span>Akash · Space</span><span style="color:var(--akash)">•</span></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom" style="padding-top:0;">
+      <span>EDC • HITAM • HYDERABAD, INDIA</span>
+      <a href="#register" class="btn btn-accent" data-route="register">Register Your Team ↗</a>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       MAIN VIEWPORT (Dynamic Multi-Page Experience)
+       ====================================================================== -->
+  <main id="main-content">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="page-view active" data-view="home">
+      <div class="hero-section">
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="status-pill-bar">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <span>Proposed period: Jan–Feb 2027 · Dates to be confirmed by EDC</span>
+            </div>
+
+            <span class="eyebrow eyebrow-accent">PANCHATATVA 2027 • EDC HITAM</span>
+
+            <h1 class="display-xl">
+              IDEAS ARE THE BEGINNING<br />
+              INNOVATION IS THE JOURNEY
+            </h1>
+
+            <div class="lead sentence-stack">
+              <span class="sentence-line">Five elements, one challenge, a thousand possibilities</span>
+              <span class="sentence-line">Enter a venture-building experience moving from cosmic spark to grounded creation</span>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.85rem;">
+              <a href="#register" class="btn btn-primary" data-route="register">REGISTER YOUR TEAM ↗</a>
+              <a href="#elements" class="btn btn-ghost" data-route="elements">EXPLORE THE JOURNEY ↓</a>
+            </div>
+
+            <div class="hero-facts">
+              <span class="hero-fact-chip">Open innovation hackathon</span>
+              <span class="hero-fact-chip">Overnight challenge + Grand Finale</span>
+              <span class="hero-fact-chip">HITAM, Hyderabad, Telangana</span>
+            </div>
+          </div>
+
+          <div class="hero-portal-stage">
+            <div class="hero-living-emblem-wrap">
+              <div id="hero-living-logo" class="hero-living-logo" aria-label="Panchatatva 2027 Living Elemental Emblem"></div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; justify-content:center;">
+              <span class="portal-orbit-badge" id="hero-scroll-stage-badge">PRITHVI · EARTH</span>
+              <a href="logo.html" class="portal-orbit-badge" style="color:var(--prithvi); border-color:rgba(200,138,75,0.45);">FULLSCREEN EMBLEM ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What is Panchatatva -->
+      <div class="section home-thesis-section">
+        <div class="container">
+          <div class="editorial-split">
+            <div>
+              <span class="eyebrow eyebrow-accent">THE VENTURE THESIS</span>
+              <h2 class="display-lg" style="margin-top:0.65rem;">
+                NOT JUST A HACKATHON<br />
+                A TEST OF THINKING
+              </h2>
+            </div>
+            <div class="sentence-stack">
+              <p class="lead sentence-line">
+                Panchatatva 2027 is EDC HITAM's flagship open-innovation hackathon uniting problem discovery, strategic resource allocation, adaptability, product development, business thinking, and venture readiness
+              </p>
+              <p style="color: var(--text-muted); font-size:0.9rem; margin:0;">
+                Enter the universe → Discover a problem → Adapt to change → Build a solution → Present your vision → Become a venture
+              </p>
+              <div style="margin-top:0.85rem;">
+                <a href="#about" class="btn btn-ghost" data-route="about">Read Our Philosophy →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-row" id="home-stats-row"></div>
+        </div>
+      </div>
+
+      <!-- Five Elements Preview -->
+      <div class="section home-preview-section">
+        <div class="container">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
+            <div>
+              <span class="eyebrow eyebrow-accent">COMPETITION SEQUENCE</span>
+              <h2 class="display-lg" style="margin-top:0.5rem;">THE FIVE ELEMENTS PREVIEW</h2>
+            </div>
+            <a href="#elements" class="btn btn-ghost" data-route="elements">Enter Interactive Journey →</a>
+          </div>
+          <div class="elements-preview-strip" id="home-elements-strip"></div>
+        </div>
+      </div>
+
+      <!-- Final Home CTA -->
+      <div class="section home-cta-section" style="text-align:center;">
+        <div class="container">
+          <span class="eyebrow">THE NEXT STEP</span>
+          <h2 class="display-xl" style="margin: 0.75rem auto 1.5rem; max-width: 14ch;">YOUR IDEA DESERVES TO BE TESTED</h2>
+          <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:1rem;">
+            <a href="#register" class="btn btn-primary" data-route="register">BECOME A PART OF PANCHATATVA ↗</a>
+            <a href="#challenge" class="btn btn-ghost" data-route="challenge">Explore Challenge &amp; Tatva Wallet</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section id="view-about" class="page-view" data-view="about">
+      <div class="section page-hero-pad about-hero-section">
+        <div class="container">
+          <span class="eyebrow eyebrow-accent">ABOUT PANCHATATVA</span>
+          <h1 class="display-xl single-line-desktop" style="margin-top:0.75rem;">FIVE ELEMENTS, ONE JOURNEY OF INNOVATION</h1>
+          <div class="lead sentence-stack" style="margin-top:1.5rem;">
+            <span class="sentence-line">Panchatatva 2027 is an open-innovation challenge by EDC HITAM</span>
+            <span class="sentence-line">It is designed to take student teams beyond simply building a prototype</span>
+            <span class="sentence-line">Participants identify meaningful problems, validate real needs, manage resources, adapt to unexpected situations, and present solutions with business potential</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section about-purpose-section">
+        <div class="container editorial-split">
+          <div>
+            <span class="eyebrow eyebrow-accent">PURPOSE</span>
+            <h2 class="display-lg" style="margin-top:0.65rem;">WHY WE BUILT THIS PLATFORM</h2>
+          </div>
+          <div class="statements-list">
+            <div class="statement-item">Move beyond classroom projects</div>
+            <div class="statement-item">Solve problems with real-world relevance</div>
+            <div class="statement-item">Combine technology with entrepreneurship</div>
+            <div class="statement-item">Develop ideas into ventures through continued learning</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section about-philosophy-section">
+        <div class="container">
+          <span class="eyebrow">THE PHILOSOPHY</span>
+          <h2 class="display-md" style="margin-top:0.5rem;">Five stages and five elemental truths</h2>
+          <div class="philosophy-band" id="about-philosophy-band"></div>
+        </div>
+      </div>
+
+      <div class="section surface-ivory">
+        <div class="container">
+          <span class="eyebrow">BEYOND THE EVENT</span>
+          <h2 class="display-lg" style="margin-top:0.5rem;">What happens after Panchatatva?</h2>
+          <div class="cards-5">
+            <div class="info-card"><h4>Mentorship connections</h4><p>Guided feedback from technical and entrepreneurial mentors</p></div>
+            <div class="info-card"><h4>Prototype development</h4><p>Refining functional artefacts beyond overnight sprints</p></div>
+            <div class="info-card"><h4>Incubation consideration</h4><p>Potential evaluation for institutional startup support</p></div>
+            <div class="info-card"><h4>Industry exposure</h4><p>Presenting before founders, operators, and academic leaders</p></div>
+            <div class="info-card"><h4>Progress follow-up</h4><p>Structured post-event check-ins on promising concepts</p></div>
+          </div>
+          <div class="notice-box sentence-stack" style="margin-top:2rem;">
+            <span class="sentence-line"><strong>Institutional Clarity</strong></span>
+            <span class="sentence-line">These post-event opportunities depend on formal evaluation, resource availability, and institutional policies</span>
+            <span class="sentence-line">Participation or qualifying as a finalist does not guarantee funding or incubation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE FIVE ELEMENTS JOURNEY -->
+    <section id="view-elements" class="page-view" data-view="elements">
+      <div class="section page-hero-pad elements-intro-band" style="padding-bottom:1.5rem;">
+        <div class="container">
+          <span class="eyebrow eyebrow-accent">THE PANCHATATVA FRAMEWORK</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">
+            FIVE ELEMENTS<br />
+            FIVE CHALLENGES<br />
+            ONE VENTURE
+          </h1>
+          <p class="lead" style="margin-top:1.25rem;">
+            Explore the five sequential stages of the Panchatatva innovation journey: Prithvi → Jal → Agni → Vayu → Akash
+          </p>
+        </div>
+      </div>
+      <div id="elements-worlds-container" class="elements-worlds-flow"></div>
+    </section>
+
+    <!-- INNOVATION DOMAINS -->
+    <section id="view-domains" class="page-view" data-view="domains">
+      <div class="section page-hero-pad domains-dark-section">
+        <div class="container">
+          <span class="eyebrow eyebrow-accent">INNOVATION DOMAINS</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">THE WORLD IS FULL OF PROBLEMS WAITING FOR BETTER IDEAS</h1>
+          <div class="lead sentence-stack" style="margin-top:1rem;">
+            <span class="sentence-line">Explore the open-innovation domains of Panchatatva 2027</span>
+            <span class="sentence-line">Click or hover any domain to inspect illustrative inspiration areas</span>
+          </div>
+          <div class="domains-grid" id="domains-grid"></div>
+        </div>
+      </div>
+      <div class="section surface-ivory">
+        <div class="container editorial-split">
+          <div>
+            <span class="eyebrow">OPEN INNOVATION STATEMENT</span>
+            <h2 class="display-lg" style="margin-top:0.5rem;">
+              YOUR PROBLEM<br />
+              YOUR APPROACH<br />
+              YOUR SOLUTION
+            </h2>
+          </div>
+          <div class="sentence-stack">
+            <p class="lead sentence-line">
+              Teams may identify and work on real problems within these broad domains rather than being restricted to one prescribed problem statement
+            </p>
+            <p class="lead sentence-line">
+              Both software-based and hardware-based projects are encouraged
+            </p>
+            <div>
+              <a href="#register" class="btn btn-primary" data-route="register" style="margin-top:0.65rem;">Register Your Team ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE CHALLENGE & TATVA WALLET -->
+    <section id="view-challenge" class="page-view" data-view="challenge">
+      <div class="section page-hero-pad challenge-top-section">
+        <div class="container">
+          <span class="eyebrow eyebrow-accent">HOW THE HACKATHON WORKS</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">FROM THE FIRST IDEA TO THE GRAND FINALE</h1>
+          <div class="mission-timeline" id="challenge-timeline"></div>
+
+          <div class="grid-3" style="margin-top:2.5rem;">
+            <div class="info-card"><span class="eyebrow">FORMAT</span><h3 style="margin:0.4rem 0;">Residential Overnight + Finale</h3><p style="color:var(--text-muted)">An intensive residential sprint culminating in the proposed Top 25 Grand Finale</p></div>
+            <div class="info-card"><span class="eyebrow">PARTICIPANTS</span><h3 style="margin:0.4rem 0;">Teams of 3–4 Undergraduates</h3><p style="color:var(--text-muted)">HITAM and invited institutions, each with one nominated Team Lead</p></div>
+            <div class="info-card"><span class="eyebrow">PROPOSED FINALE</span><h3 style="margin:0.4rem 0;">THE FINAL 25</h3><p style="color:var(--text-muted)">Proposed top 25 qualifying teams present to industry, founder, and academic experts</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Tatva Wallet -->
+      <div class="section challenge-wallet-section">
+        <div class="container">
+          <div class="wallet-panel" id="tatva-wallet-demo"></div>
+        </div>
+      </div>
+
+      <!-- Clean Judging Criteria Scorecard -->
+      <div class="section surface-ivory">
+        <div class="container">
+          <span class="eyebrow">EVALUATION FRAMEWORK</span>
+          <h2 class="display-lg" style="margin-top:0.5rem;">Judging Criteria Scorecard (100%)</h2>
+          <p class="lead">Structured technical, market, adaptability, and venture evaluation weights from the sponsorship proposal</p>
+          <table class="scorecard-table" id="judging-table">
+            <thead>
+              <tr>
+                <th>Evaluation Criterion</th>
+                <th>Weight</th>
+                <th>Distribution</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY & FAIR PLAY -->
+    <section id="view-eligibility" class="page-view" data-view="eligibility">
+      <div class="section page-hero-pad surface-ivory">
+        <div class="container">
+          <span class="eyebrow">WHO CAN PARTICIPATE?</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">
+            BUILT FOR THE CURIOUS<br />
+            DESIGNED FOR THE DOERS
+          </h1>
+
+          <div class="grid-4" style="margin-top:2.5rem;">
+            <div class="info-card"><span class="eyebrow">ELIGIBILITY</span><h3>Undergraduate Students</h3><p>Open to undergraduate participants across disciplines</p></div>
+            <div class="info-card"><span class="eyebrow">TEAM SIZE</span><h3>3–4 Members</h3><p>Every competing team must consist of three to four members</p></div>
+            <div class="info-card"><span class="eyebrow">INSTITUTIONS</span><h3>HITAM + Invited Colleges</h3><p>Interdepartmental and intercollegiate teams are permitted</p></div>
+            <div class="info-card"><span class="eyebrow">LEADERSHIP</span><h3>One Team Lead</h3><p>Each team must nominate one official Team Lead</p></div>
+          </div>
+
+          <div class="editorial-split" style="margin-top:3.5rem;">
+            <div>
+              <span class="eyebrow">FAIR-PLAY PROTOCOL</span>
+              <h2 class="display-md" style="margin-top:0.5rem;">Integrity Verification Checklist</h2>
+              <ul class="checklist">
+                <li><span class="check-badge">✓</span><span>Fresh GitHub repository initialized at the official competition start</span></li>
+                <li><span class="check-badge">✓</span><span>Development activity monitored through commit timestamps and mentor verification</span></li>
+                <li><span class="check-badge">✓</span><span>Previously completed projects and pre-built codebases cannot be submitted as original competition work</span></li>
+                <li><span class="check-badge">✓</span><span>Open-source tools and AI development tools may be used according to the event's declared policies</span></li>
+                <li><span class="check-badge">✓</span><span>Plagiarism, misrepresentation and unauthorized collaboration may result in penalties or disqualification following verification</span></li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <span class="eyebrow">ILLUSTRATIVE COLLABORATION MODEL</span>
+              <h3 style="margin:0.5rem 0 1rem;">Balanced Venture Team Mix</h3>
+              <div style="display:grid; gap:0.75rem;">
+                <div style="padding:1rem; border-radius:8px; background:#f4efe6;"><strong>Nominated Team Lead</strong> — Strategy, coordination and Tatva Wallet decisions</div>
+                <div style="padding:1rem; border-radius:8px; background:#f4efe6;"><strong>Technical Builder(s)</strong> — Architecture, code, hardware and reliability</div>
+                <div style="padding:1rem; border-radius:8px; background:#f4efe6;"><strong>Design / Business / Research</strong> — Validation, GTM, UX and pitch clarity</div>
+              </div>
+              <div class="sentence-stack" style="font-size:0.85rem; color:var(--text-dark-muted); margin-top:1rem;">
+                <span class="sentence-line">This diagram is illustrative</span>
+                <span class="sentence-line">The mandatory requirement is 3–4 undergraduate members with one nominated Team Lead</span>
+              </div>
+              <a href="#register" class="btn btn-primary" data-route="register" style="margin-top:1rem;">REGISTER YOUR TEAM ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENT EXPERIENCE & SCHEDULE -->
+    <section id="view-experience" class="page-view" data-view="experience">
+      <div class="section page-hero-pad experience-dark-section">
+        <div class="container">
+          <span class="eyebrow eyebrow-accent">EVENT EXPERIENCE &amp; SCHEDULE</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">IDEAS, DECISIONS AND CREATION</h1>
+          <div class="notice-box sentence-stack" style="margin-top:1.5rem;">
+            <span class="sentence-line"><strong>Schedule Status</strong></span>
+            <span class="sentence-line">Proposed duration (overnight challenge + Grand Finale) and exact timings will be published as confirmed once final dates and HITAM venue allocations are approved</span>
+          </div>
+          <div class="vertical-timeline" id="experience-vertical-timeline"></div>
+
+          <div class="night-panel" style="margin-top:3.5rem;">
+            <span class="eyebrow eyebrow-accent">THE OVERNIGHT ATMOSPHERE</span>
+            <h2 class="display-lg" style="margin-top:0.5rem;">WHEN THE CAMPUS SLEEPS, IDEAS KEEP MOVING</h2>
+            <p class="lead" style="margin-top:1rem;">
+              Proposed overnight moments include continuous team collaboration, mentor check-ins, scheduled rest breaks, and tentative recreational networking subject to institutional approval
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPONSORS & PARTNERS -->
+    <section id="view-sponsors" class="page-view" data-view="sponsors">
+      <div class="section page-hero-pad sponsors-dark-section">
+        <div class="container">
+          <span class="eyebrow eyebrow-accent">SPONSORS &amp; PARTNERS</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">PARTNER WITH THE NEXT GENERATION OF INNOVATORS</h1>
+          <p class="lead" style="margin-top:1rem;">Support emerging ideas, enable technology-led innovation and connect with student talent across HITAM and invited institutions</p>
+
+          <div class="grid-4" style="margin-top:2.5rem;">
+            <div class="info-card"><h4>Engage Innovators</h4><p style="color:var(--text-muted)">Direct interaction with 240–400 proposed student builders</p></div>
+            <div class="info-card"><h4>Support Practical Tech</h4><p style="color:var(--text-muted)">Enable functional software and hardware prototyping</p></div>
+            <div class="info-card"><h4>Mentor &amp; Judge Access</h4><p style="color:var(--text-muted)">Connect with faculty, founders, and ecosystem leaders</p></div>
+            <div class="info-card"><h4>Ecosystem Impact</h4><p style="color:var(--text-muted)">Strengthen an innovation-first undergraduate community</p></div>
+          </div>
+
+          <div style="margin-top:3.5rem;">
+            <span class="eyebrow">PARTNERSHIP CATEGORIES</span>
+            <h2 class="display-md" style="margin:0.5rem 0 1.5rem;">Structured Tiers</h2>
+            <div id="sponsor-categories-list"></div>
+          </div>
+
+          <div style="margin-top:3.5rem;">
+            <span class="eyebrow">IMPACT &amp; OPERATIONS</span>
+            <h2 class="display-md" style="margin:0.5rem 0 1.5rem;">What Sponsorship Enables</h2>
+            <div class="grid-4" id="sponsorship-enables-grid"></div>
+          </div>
+
+          <div class="info-card" style="margin-top:3rem; background:rgba(5,6,9,0.7); text-align:center; padding:2.5rem;">
+            <span class="eyebrow">APPROVED SPONSOR SHOWCASE</span>
+            <h3 class="display-md" style="margin-top:0.5rem;">Confirmed Partners Will Appear Here</h3>
+            <div class="lead sentence-stack" style="margin:0.75rem auto 0;">
+              <span class="sentence-line">No sponsor logos are displayed prior to written confirmation</span>
+              <span class="sentence-line">Partner categories include Title, Powered By, Technology, Innovation, Knowledge, and Supporting Partners</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section surface-ivory">
+        <div class="container">
+          <div class="form-card">
+            <span class="eyebrow">PARTNERSHIP ENQUIRY</span>
+            <h2 class="display-md" style="margin:0.4rem 0 1rem;">Connect With Our Organising Team</h2>
+            <p style="color:var(--text-dark-muted); margin-bottom:1.5rem;">
+              Specific deliverables, exclusivity, logo placement, and category rights are discussed individually and documented in a written sponsorship confirmation
+            </p>
+            <form id="sponsor-enquiry-form" class="form-grid">
+              <div class="form-field"><label for="sp-org">Organisation Name</label><input id="sp-org" required placeholder="Company or Institution" /></div>
+              <div class="form-field"><label for="sp-person">Contact Person</label><input id="sp-person" required placeholder="Full Name" /></div>
+              <div class="form-field"><label for="sp-email">Work Email</label><input id="sp-email" type="email" required placeholder="name@company.com" /></div>
+              <div class="form-field"><label for="sp-phone">Phone</label><input id="sp-phone" required placeholder="+91 ..." /></div>
+              <div class="form-field">
+                <label for="sp-tier">Partnership Category</label>
+                <select id="sp-tier">
+                  <option>Title Sponsor</option>
+                  <option>Powered By Sponsor</option>
+                  <option>Technology Partner</option>
+                  <option>Innovation / Track Partner</option>
+                  <option>Knowledge Partner</option>
+                  <option>Food &amp; Hospitality Partner</option>
+                  <option>Startup &amp; Incubation Partner</option>
+                </select>
+              </div>
+              <div class="form-field"><label for="sp-support">Type of Support</label><input id="sp-support" placeholder="Financial / Cloud Credits / Mentors / In-kind" /></div>
+              <div class="form-field full"><label for="sp-msg">Message</label><textarea id="sp-msg" rows="3" placeholder="Share how you would like to collaborate with Panchatatva 2027"></textarea></div>
+              <div class="form-field full"><button class="btn btn-primary" type="submit">SUBMIT PARTNERSHIP ENQUIRY</button></div>
+            </form>
+            <div id="sponsor-feedback" class="notice-box" style="display:none; margin-top:1rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER TEAM -->
+    <section id="view-register" class="page-view" data-view="register">
+      <div class="section page-hero-pad surface-ivory">
+        <div class="container">
+          <span class="eyebrow">TEAM REGISTRATION</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">YOUR JOURNEY STARTS HERE</h1>
+          <p class="lead" style="margin-top:0.75rem;">Teams of 3–4 undergraduate members · One nominated Team Lead · HITAM and invited institutions</p>
+
+          <div class="form-card" style="margin-top:2rem;">
+            <div class="step-progress" id="reg-step-pills">
+              <div class="step-pill active" data-step="1">Team Details</div>
+              <div class="step-pill" data-step="2">Team Members</div>
+              <div class="step-pill" data-step="3">Project &amp; Consent</div>
+              <div class="step-pill" data-step="4">Confirmation</div>
+            </div>
+
+            <form id="registration-form">
+              <!-- Step 1 -->
+              <div class="reg-step" data-step="1">
+                <div class="form-grid">
+                  <div class="form-field"><label for="reg-team">Team Name</label><input id="reg-team" required placeholder="Team Astra" /></div>
+                  <div class="form-field"><label for="reg-lead">Team Lead Name</label><input id="reg-lead" required placeholder="Nominated Team Lead" /></div>
+                  <div class="form-field"><label for="reg-email">Team Lead Email</label><input id="reg-email" type="email" required placeholder="lead@college.edu" /></div>
+                  <div class="form-field"><label for="reg-phone">Team Lead Phone</label><input id="reg-phone" required placeholder="+91 ..." /></div>
+                  <div class="form-field"><label for="reg-inst">Institution</label><input id="reg-inst" required placeholder="HITAM / Invited Institution" /></div>
+                  <div class="form-field"><label for="reg-dept">Department</label><input id="reg-dept" required placeholder="CSE / ECE / Mech" /></div>
+                </div>
+                <div style="margin-top:1.5rem; display:flex; justify-content:flex-end;">
+                  <button type="button" class="btn btn-primary" data-next-step="2">Continue to Members →</button>
+                </div>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="reg-step" data-step="2" style="display:none;">
+                <p style="color:var(--text-dark-muted); margin-bottom:1rem;">Include 2 to 3 additional team members (total 3–4 members including Team Lead)</p>
+                <div class="form-grid">
+                  <div class="form-field"><label for="m2-name">Member 2 Name</label><input id="m2-name" required /></div>
+                  <div class="form-field"><label for="m2-email">Member 2 Email &amp; Dept</label><input id="m2-email" required placeholder="email · dept" /></div>
+                  <div class="form-field"><label for="m3-name">Member 3 Name</label><input id="m3-name" required /></div>
+                  <div class="form-field"><label for="m3-email">Member 3 Email &amp; Dept</label><input id="m3-email" required placeholder="email · dept" /></div>
+                  <div class="form-field"><label for="m4-name">Member 4 Name (Optional)</label><input id="m4-name" /></div>
+                  <div class="form-field"><label for="m4-email">Member 4 Email &amp; Dept</label><input id="m4-email" placeholder="email · dept" /></div>
+                </div>
+                <div style="margin-top:1.5rem; display:flex; justify-content:space-between;">
+                  <button type="button" class="btn btn-ghost" data-prev-step="1">← Back</button>
+                  <button type="button" class="btn btn-primary" data-next-step="3">Continue to Project →</button>
+                </div>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="reg-step" data-step="3" style="display:none;">
+                <div class="form-grid">
+                  <div class="form-field full">
+                    <label for="reg-domain">Preferred Innovation Domain</label>
+                    <select id="reg-domain">
+                      <option>AgriTech &amp; Rural Supply Chains</option>
+                      <option>FinTech &amp; Digital Public Infrastructure</option>
+                      <option>HealthTech &amp; Assistive Solutions</option>
+                      <option>Smart Campus, Clean Energy &amp; Sustainability</option>
+                      <option>Applied AI, Cybersecurity &amp; Enterprise Automation</option>
+                    </select>
+                  </div>
+                  <div class="form-field full"><label for="reg-problem">Brief Problem Area</label><textarea id="reg-problem" rows="3" required placeholder="Describe the real-world problem area your team aims to explore"></textarea></div>
+                  <div class="form-field full">
+                    <label style="display:flex; gap:0.65rem; align-items:center; text-transform:none; letter-spacing:0;">
+                      <input type="checkbox" required style="width:auto;" /> We confirm all members are eligible undergraduates (3–4 members, 1 Team Lead) and accept the Fair-Play Protocol and Event Rules
+                    </label>
+                  </div>
+                </div>
+                <div style="margin-top:1.5rem; display:flex; justify-content:space-between;">
+                  <button type="button" class="btn btn-ghost" data-prev-step="2">← Back</button>
+                  <button type="submit" class="btn btn-primary">Submit Team Registration ↗</button>
+                </div>
+              </div>
+
+              <!-- Step 4 -->
+              <div class="reg-step" data-step="4" style="display:none; text-align:center; padding-block:2rem;">
+                <span class="eyebrow">REGISTRATION CONFIRMED</span>
+                <h2 class="display-lg" style="margin-top:0.5rem;">Your Team Registration Has Been Submitted</h2>
+                <div id="reg-code-badge" class="status-pill-bar" style="margin:1.25rem auto 0; display:none;">
+                  <span class="status-pulse" aria-hidden="true"></span>
+                  <span id="reg-code-text"></span>
+                </div>
+                <div class="lead sentence-stack" style="margin:1rem auto;">
+                  <span class="sentence-line">Your registration details are saved with EDC HITAM</span>
+                  <span class="sentence-line">Official updates will be shared through EDC HITAM communication channels</span>
+                </div>
+                <button type="button" id="reg-reset-btn" class="btn btn-ghost">Register Another Team</button>
+              </div>
+              <div id="reg-error-box" class="notice-box" style="display:none; margin-top:1rem; border-color:rgba(210,55,45,0.65); background:rgba(210,55,45,0.08);"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="view-faq" class="page-view" data-view="faq">
+      <div class="section page-hero-pad surface-ivory">
+        <div class="container">
+          <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">QUESTIONS BEFORE THE JOURNEY?</h1>
+          <input id="faq-search-input" class="faq-search" type="search" placeholder="Search questions (Tatva Wallet, team size, dates, hardware, AI)" aria-label="Search FAQs" />
+          <div id="faq-accordion"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & ORGANISING TEAM -->
+    <section id="view-contact" class="page-view" data-view="contact">
+      <div class="section page-hero-pad contact-dark-section">
+        <div class="container">
+          <span class="eyebrow eyebrow-accent">CONTACT &amp; ORGANISING TEAM</span>
+          <h1 class="display-xl" style="margin-top:0.75rem;">LET'S BUILD SOMETHING THAT MATTERS</h1>
+          <p class="lead" style="margin-top:1rem;">Connect with the Panchatatva organising team whether you are a student, mentor, institution, or potential partner</p>
+
+          <div class="grid-2" style="margin-top:3rem;">
+            <div class="info-card">
+              <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1rem;">
+                <img src="assets/panchatatva-emblem.png" alt="Panchatatva 2027 • EDC HITAM Logo" width="52" height="52" class="brand-emblem-img" />
+                <div>
+                  <span class="eyebrow">ORGANISED BY</span>
+                  <h3 style="margin:0.2rem 0 0;">Entrepreneurship Development Cell (EDC)</h3>
+                </div>
+              </div>
+              <div class="sentence-stack" style="color:var(--text-muted);">
+                <span class="sentence-line">Hyderabad Institute of Technology and Management (HITAM)</span>
+                <span class="sentence-line">Hyderabad, Telangana, India</span>
+              </div>
+              <hr style="border:0; border-top:1px solid var(--border-subtle); margin:1.5rem 0;" />
+              <span class="eyebrow">OFFICIAL CHANNELS</span>
+              <p style="color:var(--text-muted); margin-top:0.5rem;">
+                Official email, coordinator phone numbers, and verified social media links will be published once confirmed by EDC HITAM
+              </p>
+            </div>
+
+            <div class="form-card form-card-dark">
+              <form id="contact-form" class="form-grid">
+                <div class="form-field"><label for="ct-name">Name</label><input id="ct-name" required /></div>
+                <div class="form-field"><label for="ct-email">Email</label><input id="ct-email" type="email" required /></div>
+                <div class="form-field full"><label for="ct-subj">Subject</label><input id="ct-subj" required /></div>
+                <div class="form-field full"><label for="ct-msg">Message</label><textarea id="ct-msg" rows="4" required></textarea></div>
+                <div class="form-field full"><button class="btn btn-primary" type="submit">SEND MESSAGE</button></div>
+              </form>
+              <div id="contact-feedback" class="notice-box" style="display:none; margin-top:1rem;"></div>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top:4.5rem;">
+            <h2 class="display-lg">
+              WE DON'T JUST CELEBRATE IDEAS<br />
+              WE HELP THEM GROW
+            </h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Quick Register Dock -->
+  <div class="mobile-register-dock" aria-label="Quick registration action">
+    <span>Panchatatva 2027</span>
+    <a href="#register" class="btn btn-primary" data-route="register" style="padding:0.55rem 1rem; font-size:0.68rem;">Register ↗</a>
+  </div>
+
+  <!-- ======================================================================
+       FOOTER — FINAL ELEMENTAL FRAME
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.85rem;">
+            <img src="assets/panchatatva-emblem.png" alt="Panchatatva 2027 • EDC HITAM Logo" width="54" height="54" class="brand-emblem-img" />
+            <div>
+              <span class="eyebrow eyebrow-accent">THE FINAL STAGE</span>
+              <h2 class="display-md" style="margin-top:0.25rem;">PANCHATATVA 2027</h2>
+            </div>
+          </div>
+          <div class="sentence-stack" style="color:var(--text-muted); max-width:44ch; margin-top:0.85rem;">
+            <span class="sentence-line">The Five Elements of Venture Building</span>
+            <span class="sentence-line">An open-innovation initiative by EDC • HITAM, Hyderabad, India</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">EXPLORE</span>
+          <ul class="footer-links">
+            <li><a href="#about" data-route="about">About</a></li>
+            <li><a href="#elements" data-route="elements">Five Elements</a></li>
+            <li><a href="#domains" data-route="domains">Innovation Domains</a></li>
+            <li><a href="#experience" data-route="experience">Event Experience</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="eyebrow">PARTICIPATE</span>
+          <ul class="footer-links">
+            <li><a href="#register" data-route="register">Register</a></li>
+            <li><a href="#eligibility" data-route="eligibility">Eligibility</a></li>
+            <li><a href="#faq" data-route="faq">FAQs</a></li>
+            <li><a href="#sponsors" data-route="sponsors">Sponsors</a></li>
+            <li><a href="#contact" data-route="contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>FIVE ELEMENTS · INFINITE POSSIBILITIES</span>
+        <span>© 2027 Panchatatva • EDC HITAM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <script src="src/data/event-config.js?v=2027-5"></script>
+  <script src="src/js/canvas-engine.js?v=2027-5"></script>
+  <script src="src/js/living-logo.js?v=2027-5"></script>
+  <script src="src/js/intro.js?v=2027-5"></script>
+  <script src="src/js/app.js?v=2027-5"></script>
+</body>
+</html>

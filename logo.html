@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panchatatva 2027 — Living Elemental Emblem | EDC • HITAM</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23050507'/%3E%3Ccircle cx='20' cy='21' r='14' stroke='%23C88A4B' stroke-width='1' opacity='0.6' fill='none'/%3E%3Cpath d='M11 30 L20 14 L29 30' stroke='%23E5C28E' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='20' cy='25' r='2.5' fill='%23F5EFE4'/%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .stage {
+      width: 100%;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 44%, rgba(200, 138, 75, 0.06), #000000 65%);
+      padding: 1rem;
+    }
+    .logo-frame {
+      width: min(1120px, 100%);
+      max-height: 92vh;
+      aspect-ratio: 1024 / 682;
+      position: relative;
+    }
+    /* Soft outer radial mask so edges dissolve seamlessly into pure black */
+    .logo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 92% 90% at 50% 50%, transparent 68%, #000000 100%);
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div id="living-logo-stage" class="logo-frame" aria-label="Panchatatva 2027 Animated Living Elemental Logo"></div>
+  </main>
+
+  <script src="src/js/living-logo.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initLivingPanchatatvaLogo(document.getElementById("living-logo-stage"), {
+        src: "assets/panchatatva-logo.jpg"
+      });
+    });
+  </script>
+</body>
+</html>

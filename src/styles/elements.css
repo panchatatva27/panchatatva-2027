@@ -1,0 +1,471 @@
+/* ==========================================================================
+   OPENING EXPERIENCE OVERLAY (3D Camera Journey Through Living Emblem)
+   ========================================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: #000000;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.85s var(--ease-cinematic), visibility 0.85s;
+}
+.intro-overlay.portal-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.intro-canvas-fx {
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   PAGE 02 — HOMEPAGE HERO & SECTIONS
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--nav-height) + 1.5rem);
+  padding-bottom: 3.5rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 68% 46%, rgba(200, 138, 75, 0.22), transparent 50%),
+              radial-gradient(circle at 22% 18%, rgba(157, 123, 255, 0.18), transparent 48%),
+              linear-gradient(180deg, #06070c 0%, #100c08 70%, #120e0a 100%);
+}
+
+.home-thesis-section {
+  background: linear-gradient(180deg, #120e0a 0%, #0b0c10 100%);
+}
+
+.home-preview-section {
+  background: linear-gradient(180deg, #0b0c10 0%, #08090d 100%);
+}
+
+.home-cta-section {
+  background: radial-gradient(circle at 50% 48%, rgba(157, 123, 255, 0.2), transparent 62%),
+              linear-gradient(180deg, #08090d 0%, #050508 100%);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.05rem;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  padding-top: 0.85rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.hero-fact-chip {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 239, 228, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+}
+
+.hero-portal-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  position: relative;
+}
+.hero-living-emblem-wrap {
+  width: min(560px, 92vw);
+  position: relative;
+}
+.hero-living-logo {
+  width: 100%;
+  background: transparent;
+}
+.portal-orbit-badge {
+  position: relative;
+  z-index: 3;
+  background: #0d0e14;
+  border: 1px solid var(--border-strong);
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* What Is Panchatatva Editorial + Stats */
+.editorial-split {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.75rem;
+}
+.stat-card {
+  position: relative;
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.35s var(--ease-cinematic), border-color 0.3s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200, 138, 75, 0.45);
+}
+.stat-note {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Five Elements Horizontal Preview Panels */
+.elements-preview-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.el-preview-card {
+  position: relative;
+  min-height: 360px;
+  padding: 1.75rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(8, 9, 13, 0.9));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.45s var(--ease-cinematic), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.el-preview-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 18%, var(--card-glow, rgba(200, 138, 75, 0.2)), transparent 65%);
+  opacity: 0.75;
+  transition: opacity 0.35s ease;
+}
+.el-preview-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--card-accent, var(--accent));
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.5);
+}
+.el-preview-card > * {
+  position: relative;
+  z-index: 1;
+}
+.el-symbol-lg {
+  font-size: 2.2rem;
+  color: var(--card-accent, var(--accent));
+}
+
+/* ==========================================================================
+   PAGE 04 — INTERACTIVE FIVE ELEMENTS JOURNEY
+   ========================================================================== */
+.journey-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.journey-side-nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+  margin-bottom: 2.25rem;
+}
+.journey-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(11, 12, 16, 0.8);
+  backdrop-filter: blur(12px);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+.journey-tab.active,
+.journey-tab:hover {
+  color: var(--text-ivory);
+  border-color: var(--tab-accent, var(--accent));
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.elements-intro-band {
+  background: radial-gradient(circle at 50% 0%, rgba(157, 123, 255, 0.16), transparent 55%),
+              linear-gradient(180deg, #06070c 0%, #07080d 100%);
+}
+
+.elements-worlds-flow {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #07080d 0%, #07080d 85%, #050508 100%);
+}
+
+.element-world {
+  position: relative;
+  scroll-margin-top: 120px;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  padding: clamp(5rem, 8vw, 7.5rem) 0;
+  margin-bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 58% at 75% 48%, var(--world-glow, rgba(200, 138, 75, 0.25)), transparent 68%),
+    linear-gradient(
+      180deg,
+      rgba(7, 8, 13, 0) 0%,
+      var(--world-surface, #12100d) 28%,
+      var(--world-surface, #12100d) 72%,
+      rgba(7, 8, 13, 0) 100%
+    );
+}
+
+.element-world + .element-world {
+  margin-top: -3.5rem;
+}
+
+.element-world-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.68;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+.element-world-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 2.75rem;
+  align-items: start;
+}
+
+.element-meta-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.element-meta-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 0.94rem;
+  color: var(--text-ivory);
+}
+.element-meta-list li::before {
+  content: "◆";
+  font-size: 0.55rem;
+  color: var(--world-accent, var(--accent));
+}
+
+.interactive-lab {
+  background: rgba(8, 9, 13, 0.72);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+/* Prithvi Foundation Builder */
+.foundation-nodes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-block: 1.15rem;
+}
+.foundation-btn {
+  padding: 0.85rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(200, 138, 75, 0.08);
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+.foundation-btn.active {
+  background: var(--prithvi);
+  color: #0b0907;
+  border-color: var(--prithvi);
+}
+
+/* Jal Black Swan Simulator */
+.crisis-buttons {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 1rem;
+}
+.crisis-btn {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(46, 196, 182, 0.25);
+  background: rgba(46, 196, 182, 0.06);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.crisis-btn.active,
+.crisis-btn:hover {
+  border-color: var(--jal);
+  background: rgba(46, 196, 182, 0.16);
+}
+
+/* Agni Build Stages */
+.agni-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-block: 1rem;
+}
+.agni-step {
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 122, 47, 0.25);
+  background: rgba(255, 122, 47, 0.06);
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: all 0.25s ease;
+}
+.agni-step.active {
+  background: var(--agni);
+  color: #120804;
+  font-weight: 700;
+}
+
+/* Vayu Pitch Explorer */
+.vayu-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block: 1rem;
+}
+.vayu-chip {
+  padding: 0.58rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(165, 196, 212, 0.3);
+  background: rgba(165, 196, 212, 0.08);
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: all 0.25s ease;
+}
+.vayu-chip.active {
+  background: var(--vayu);
+  color: #091016;
+  font-weight: 600;
+}
+
+/* Akash Constellation */
+.constellation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+.constellation-node-btn {
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(157, 123, 255, 0.32);
+  background: rgba(157, 123, 255, 0.08);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.constellation-node-btn.lit {
+  background: var(--akash);
+  color: #0b0618;
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(157, 123, 255, 0.55);
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .editorial-split,
+  .element-world-inner {
+    grid-template-columns: 1fr;
+  }
+  .elements-preview-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .el-preview-card {
+    min-height: 230px;
+  }
+  .foundation-nodes,
+  .agni-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .elements-preview-strip,
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+}
